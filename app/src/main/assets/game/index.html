@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="theme-color" content="#f4dca9">
+  <title>Грядка на минутку</title>
+  <link rel="stylesheet" href="game.css">
+  <script defer src="rules.js"></script>
+  <script defer src="art.js"></script>
+  <script defer src="game.js"></script>
+</head>
+<body>
+  <main>
+    <section class="screen menu" id="menu" aria-labelledby="menu-title">
+      <button class="round settings" id="settings" type="button" aria-label="Настройки">
+        <span aria-hidden="true">⚙</span>
+      </button>
+      <header class="title-sign">
+        <img id="menu-carrot" alt="">
+        <h1 id="menu-title">Грядка на<br>минутку</h1>
+      </header>
+      <div class="garden-scene" aria-hidden="true">
+        <img id="menu-art" src="menu-art.png" alt="" width="1536" height="1024">
+      </div>
+      <div class="menu-actions">
+        <button class="button primary" id="play" type="button">Играть</button>
+        <button class="button secondary" id="continue" type="button" disabled>Продолжить</button>
+      </div>
+      <span class="menu-leaves" aria-hidden="true"></span>
+    </section>
+
+    <section class="screen game" id="game" aria-labelledby="game-title" hidden>
+      <h1 class="game-title" id="game-title">Грядка на минутку</h1>
+      <header class="game-header">
+        <div class="counter">
+          <img id="score-carrot" alt="">
+          <div><span>Урожай</span><strong id="score">0</strong></div>
+        </div>
+        <div class="counter">
+          <span class="trophy" aria-hidden="true">🏆</span>
+          <div><span>Рекорд</span><strong id="best">0</strong></div>
+        </div>
+        <button class="round pause primary" id="pause" type="button" aria-label="Пауза">
+          <span class="pause-icon" aria-hidden="true"></span>
+        </button>
+      </header>
+
+      <div class="board-frame">
+        <div class="board" id="board" role="group" aria-label="Грядка 5 на 5"></div>
+        <span class="guide-arrow" id="guide-arrow" aria-hidden="true" hidden></span>
+      </div>
+
+      <footer class="game-footer">
+        <div class="preview">
+          <span>Следующий<br>росток</span>
+          <div id="preview" class="plot preview-plot" role="img"><img alt=""></div>
+        </div>
+        <p id="hint" aria-live="polite"></p>
+      </footer>
+    </section>
+  </main>
+
+  <div class="overlay" id="overlay" hidden>
+    <section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
+      <h2 id="dialog-title"></h2>
+      <p id="dialog-message" hidden></p>
+      <div class="dialog-actions" id="dialog-actions"></div>
+    </section>
+  </div>
+</body>
+</html>
