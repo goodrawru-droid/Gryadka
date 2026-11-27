@@ -1,0 +1,41 @@
+name: Gryadka test APK
+on:
+  push:
+    branches: [gryadka-game]
+    paths:
+      - 'app/**'
+      - 'settings.gradle'
+      - '.github/workflows/test-apk.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Install Android build dependencies
+        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+      - name: Build test APK
+        run: gradle --no-daemon :app:assembleDebug
+      - name: Verify signed APK and package
+        run: |
+          set -euo pipefail
+          tool_dir="$ANDROID_HOME/build-tools/35.0.0"
+          mkdir -p dist
+          cp app/build/outputs/apk/debug/app-debug.apk dist/Gryadka-0.1.0-debug.apk
+          "$tool_dir/apksigner" verify --verbose dist/Gryadka-0.1.0-debug.apk
+          "$tool_dir/aapt" dump badging dist/Gryadka-0.1.0-debug.apk > dist/badging.txt
+          grep -F "package: name='ru.goodrawru.gryadka'" dist/badging.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Gryadka-0.1.0-debug
+          path: dist/Gryadka-0.1.0-debug.apk
+          if-no-files-found: error
