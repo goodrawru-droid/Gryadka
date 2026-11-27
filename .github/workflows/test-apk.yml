@@ -22,7 +22,14 @@ jobs:
         with:
           gradle-version: '8.9'
       - name: Install Android build dependencies
-        run: sdkmanager 'platforms;android-35' 'build-tools;35.0.0'
+        run: |
+          set -euo pipefail
+          manager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          if [[ ! -x "$manager" ]]; then
+            manager="$(find "$ANDROID_HOME/cmdline-tools" -path '*/bin/sdkmanager' -print | sort -V | tail -n 1)"
+          fi
+          test -x "$manager"
+          "$manager" 'platforms;android-35' 'build-tools;35.0.0'
       - name: Build test APK
         run: gradle --no-daemon :app:assembleDebug
       - name: Verify signed APK and package
